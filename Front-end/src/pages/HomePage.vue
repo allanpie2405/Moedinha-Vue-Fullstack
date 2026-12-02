@@ -42,7 +42,7 @@ function selectOption(option){
 }
 
 .menu-side {
-    flex: 1;
+    flex: 1.2;
     background-color: #14231E;
 
 }
