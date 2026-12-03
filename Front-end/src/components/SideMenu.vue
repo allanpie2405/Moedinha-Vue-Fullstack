@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
-const option_selected = ref("Visão geral")
+const current = defineProps({currentSelected: String})
+const option_selected = ref(current.currentSelected)
 function selectOption(option) {
     option_selected.value = option
 }

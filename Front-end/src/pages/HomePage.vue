@@ -4,10 +4,10 @@ import SideMenu from "../components/SideMenu.vue"
 <template>
     <div class="conteiner">
         <div class="menu-side">
-            <SideMenu />
+            <SideMenu currentSelected="Sair"/>
         </div>
         <div class="info-side">
-            
+
         </div>
     </div>
 </template>
