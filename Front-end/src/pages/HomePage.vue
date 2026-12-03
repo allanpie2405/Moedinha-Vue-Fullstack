@@ -1,10 +1,10 @@
 <script setup>
-
+import SideMenu from "../components/SideMenu.vue"
 </script>
 <template>
     <div class="conteiner">
         <div class="menu-side">
-            <p></p>
+            <SideMenu currentSelected="Sair"/>
         </div>
         <div class="info-side">
 
@@ -18,12 +18,13 @@
 }
 
 .menu-side {
-    flex: 0.45;
+    flex: 1.2;
     background-color: #14231E;
 
 }
 
 .info-side {
-    flex: 2;
+    flex: 5.5;
+    background-color: #F7F8F6;
 }
 </style>
