@@ -6,20 +6,36 @@ const categories = [
     'Comida',
     'Transporte',
     'Lazer',
-    'Estudos'
+    'Estudos',
+    'Jogos'
 ]
 const spend_category_data = [{
     name: 'Gastos',
-    data: [480, 100, 500, 290]
+    data: [480, 100, 500, 290, 50]
 }]
-const chartOptions = {
+const category_graphic_chartOptions = {
     chart: {
         type: 'bar',
-
+        toolbar:{
+            tools:{
+                download:false
+            }
+        }
+    },
+    title: {
+        text: 'Gastos por categoria',
+        align: 'left',
+        style: {
+            fontSize: '24px',
+            fontWeight: 600,
+            color: '#17231F'
+        }
     },
     xaxis: {
-        categories: categories,
-        align: 'left'
+        categories: categories
+    },
+    grid: {
+        show: false
     },
     dataLabels: {
         enabled: false
@@ -28,8 +44,8 @@ const chartOptions = {
         bar: {
             horizontal: true,
             barHeight: 15,
-            borderRadiusApplication:'end',
-            borderRadius:7.5
+            borderRadiusApplication: 'end',
+            borderRadius: 7.5
 
         },
     },
@@ -75,10 +91,8 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
                     </div>
 
                     <div class="category-spent-card ">
-                        <h2></h2>
-                        <div>
-                            <apexchart type="bar" height="auto" :options="chartOptions" :series="spend_category_data">
-
+                        <div class="category-graphic-conteiner">
+                            <apexchart type="bar" height="auto" :options="category_graphic_chartOptions" :series="spend_category_data">
                             </apexchart>
                         </div>
                     </div>
@@ -138,6 +152,9 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
 .category-spent-card {
     background-color: #FFFFFF;
     border-radius: 20px;
+}
+.category-graphic-conteiner{
+    padding: 30px;
 }
 
 .salary h2 {
