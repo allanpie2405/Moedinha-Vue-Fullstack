@@ -1,17 +1,170 @@
 <script setup>
+import { ref } from "vue";
 import SideMenu from "../components/SideMenu.vue"
+
+const categories = [
+    'Comida',
+    'Transporte',
+    'Lazer',
+    'Estudos',
+    'Jogos'
+]
+const spend_category_data = [{
+    name: 'Gastos',
+    data: [480, 100, 500, 290, 50]
+}]
+const category_graphic_chartOptions = {
+    chart: {
+        type: 'bar',
+        toolbar:{
+            tools:{
+                download:false
+            }
+        }
+    },
+    title: {
+        text: 'Gastos por categoria',
+        align: 'left',
+        style: {
+            fontSize: '24px',
+            fontWeight: 600,
+            color: '#17231F'
+        }
+    },
+    xaxis: {
+        categories: categories
+    },
+    grid: {
+        show: false
+    },
+    dataLabels: {
+        enabled: false
+    },
+    plotOptions: {
+        bar: {
+            horizontal: true,
+            barHeight: 15,
+            borderRadiusApplication: 'end',
+            borderRadius: 7.5
+
+        },
+    },
+    colors: ['#1D795C'],
+
+}
+
+
+const currentDate = new Date()
+const monthYear = currentDate.toLocaleDateString('pt-BR', {
+    month: 'long',
+    year: "numeric"
+})
 </script>
 <template>
     <div class="conteiner">
         <div class="menu-side">
-            <SideMenu currentSelected="Sair"/>
+            <SideMenu currentSelected="Visão geral" />
         </div>
         <div class="info-side">
+            <div class="content-conteiner">
+                <div class="top-bar">
+                    <div>
+                        <h2 class="title">Visão geral</h2>
+                        <p class="monthYear">{{ monthYear }}</p>
+                    </div>
+                    <button class="button-add-transaction" @click="">+ Nova transição</button>
+                </div>
+                <div class="dashboard-conteiner">
+                    <div class="info-card balance">
+                        <p>Saldo do mês</p>
+                        <h2>R$ 1.840,00</h2>
+                    </div>
 
+                    <div class="info-card salary">
+                        <p>Receitas</p>
+                        <h2>R$ 3.200,00</h2>
+                    </div>
+
+                    <div class="info-card spent">
+                        <p>Despesas</p>
+                        <h2>R$ 1.360,00</h2>
+                    </div>
+
+                    <div class="category-spent-card ">
+                        <div class="category-graphic-conteiner">
+                            <apexchart type="bar" height="auto" :options="category_graphic_chartOptions" :series="spend_category_data">
+                            </apexchart>
+                        </div>
+                    </div>
+
+                    <div class="info-card Goal-card ">
+
+                    </div>
+
+                    <div class="last-transations-card ">
+
+                    </div>
+
+                </div>
+            </div>
         </div>
     </div>
 </template>
 <style scoped>
+.content-conteiner {
+    width: min(1200px, 91%);
+}
+
+.dashboard-conteiner {
+    width: 100%;
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 30px;
+}
+
+.info-card {
+    background-color: #FFFFFF;
+    padding: 32px 0 29px 30px;
+    border-radius: 20px;
+}
+
+.info-card p {
+    font-size: 18px;
+}
+
+.info-card h2 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.balance,
+.salary,
+.spent {
+    grid-column: span 2;
+}
+
+.category-spent-card,
+.Goal-card {
+    grid-column: span 3;
+}
+
+.category-spent-card {
+    background-color: #FFFFFF;
+    border-radius: 20px;
+}
+.category-graphic-conteiner{
+    padding: 30px;
+}
+
+.salary h2 {
+    color: #1D795C;
+}
+
+.spent h2 {
+    color: #B34935;
+}
+
 .conteiner {
     display: flex;
     height: 100vh;
@@ -26,5 +179,37 @@ import SideMenu from "../components/SideMenu.vue"
 .info-side {
     flex: 5.5;
     background-color: #F7F8F6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.top-bar {
+    margin-top: 44px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #17231F;
+}
+
+.monthYear {
+    font-size: 18px;
+    color: #64716A;
+    font-weight: 400;
+}
+
+.button-add-transaction {
+    padding: 17px 30px;
+    background-color: #1D795C;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 1s;
 }
 </style>
