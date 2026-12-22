@@ -196,7 +196,7 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
     color: #17231F;
 }
 
-.monthDate {
+.monthYear {
     font-size: 18px;
     color: #64716A;
     font-weight: 400;
