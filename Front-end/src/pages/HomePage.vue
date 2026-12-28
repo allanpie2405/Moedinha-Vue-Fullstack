@@ -72,16 +72,28 @@ const selectedGoal = ref(1)
 const currentGoal = computed(() => {
     return goals_data.find(goal => goal.id === selectedGoal.value)
 })
-const Goal_series = computed(() => [
-    {
-        name: 'Guardado',
-        data: [currentGoal.value.current]
-    },
-    {
-        name: 'Restante',
-        data: [currentGoal.value.target - currentGoal.value.current]
+const goalProgress=computed(()=>{
+    if(!currentGoal.value) return null
+    const {target,current} =currentGoal.value
+    return{
+        saved:current,
+        remaining:Math.max(target-current,0),
+        porcentage: target > 0 ? Math.min((current/target)*100,100) : 0
     }
-])
+})
+const goal_series = computed(() => {
+    if(!goalProgress.value) return []
+    return [
+        {
+            name:'Guardado',
+            data:[goalProgress.value.saved]
+        },
+        {
+            name:'Restante',
+            data:[goalProgress.value.remaining]
+        }
+    ]
+})
 const goal_chartOptions = {
     chart: {
         type: 'bar',
@@ -93,15 +105,6 @@ const goal_chartOptions = {
             }
         }
 
-    },
-    title: {
-        text: `Meta: ${currentGoal.value.name}`,
-        align: 'left',
-        style: {
-            fontSize: '24px',
-            fontWeight: 600,
-            color: '#17231F'
-        }
     },
     grid: {
         show: false
@@ -195,7 +198,7 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
 
                     <div class="info-card Goal-card ">
                         <div class="goal-graphic-conteiner">
-                            <apexchart class="goal-graphic" type="bar" :options="goal_chartOptions" :series="Goal_series">
+                            <apexchart class="goal-graphic" type="bar" :options="goal_chartOptions" :series="goal_series">
 
                             </apexchart>
                             <div>
