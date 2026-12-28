@@ -14,6 +14,7 @@ O Moedinha é uma aplicação que tem como objetivo melhorar o gerenciamento fin
 **Metas**
 - Capacidade de criar metas de economias
 - **ex:** Juntar dinheiro para comprar uma bicicleta
+
 **Dashboard**
 - Gráfico de gastos
 - Gráfico financeiro mensal
