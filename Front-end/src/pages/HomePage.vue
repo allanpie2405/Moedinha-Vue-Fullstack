@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import SideMenu from "../components/SideMenu.vue"
 
 const categories = [
@@ -16,9 +16,9 @@ const spend_category_data = [{
 const category_graphic_chartOptions = {
     chart: {
         type: 'bar',
-        toolbar:{
-            tools:{
-                download:false
+        toolbar: {
+            tools: {
+                download: false
             }
         }
     },
@@ -52,7 +52,101 @@ const category_graphic_chartOptions = {
     colors: ['#1D795C'],
 
 }
+const goals_data = [{
+    id: 1,
+    name: 'Viagem para o Sana',
+    target: 231,
+    current: 50
+}, {
+    id: 2,
+    name: 'comprar 16 Ram ddr5',
+    target: 700,
+    current: 200
+}, {
+    id: 3,
+    name: 'Aniversario',
+    target: 400,
+    current: 150.30
+}]
+const selectedGoal = ref(1)
+const currentGoal = computed(() => {
+    return goals_data.find(goal => goal.id === selectedGoal.value)
+})
+const Goal_series = computed(() => [
+    {
+        name: 'Guardado',
+        data: [currentGoal.value.current]
+    },
+    {
+        name: 'Restante',
+        data: [currentGoal.value.target - currentGoal.value.current]
+    }
+])
+const goal_chartOptions = {
+    chart: {
+        type: 'bar',
+        stacked: true,
+        stackType: "100%",
+        toolbar: {
+            tools: {
+                download: false
+            }
+        }
 
+    },
+    title: {
+        text: `Meta: ${currentGoal.value.name}`,
+        align: 'left',
+        style: {
+            fontSize: '24px',
+            fontWeight: 600,
+            color: '#17231F'
+        }
+    },
+    grid: {
+        show: false
+    },
+    plotOptions: {
+        bar: {
+            horizontal: true,
+            barHeight: 15,
+            borderRadiusApplication: 'end',
+            borderRadius: 7.5
+
+        }
+    },
+    dataLabels: {
+        enabled: false
+    },
+
+    xaxis: {
+        max: 100,
+        labels: {
+            show: false
+        },
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        }
+    },
+
+    yaxis: {
+        show: false,
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        }
+    },
+
+    legend: {
+        show: false
+    }
+
+}
 
 const currentDate = new Date()
 const monthYear = currentDate.toLocaleDateString('pt-BR', {
@@ -92,13 +186,23 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
 
                     <div class="category-spent-card ">
                         <div class="category-graphic-conteiner">
-                            <apexchart type="bar" height="auto" :options="category_graphic_chartOptions" :series="spend_category_data">
+                            <apexchart type="bar" height="auto" :options="category_graphic_chartOptions"
+                                :series="spend_category_data">
+
                             </apexchart>
                         </div>
                     </div>
 
                     <div class="info-card Goal-card ">
+                        <div class="goal-graphic-conteiner">
+                            <apexchart class="goal-graphic" type="bar" :options="goal_chartOptions" :series="Goal_series">
 
+                            </apexchart>
+                            <div>
+                                <p></p>
+                                <p></p>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="last-transations-card ">
@@ -153,7 +257,8 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
     background-color: #FFFFFF;
     border-radius: 20px;
 }
-.category-graphic-conteiner{
+
+.category-graphic-conteiner {
     padding: 30px;
 }
 
@@ -211,5 +316,8 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
     font-size: 18px;
     cursor: pointer;
     transition: background-color 1s;
+}
+.goal-graphic{
+    
 }
 </style>
