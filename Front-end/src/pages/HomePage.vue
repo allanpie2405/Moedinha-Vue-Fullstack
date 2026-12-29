@@ -72,25 +72,26 @@ const selectedGoal = ref(1)
 const currentGoal = computed(() => {
     return goals_data.find(goal => goal.id === selectedGoal.value)
 })
-const goalProgress=computed(()=>{
-    if(!currentGoal.value) return null
-    const {target,current} =currentGoal.value
-    return{
-        saved:current,
-        remaining:Math.max(target-current,0),
-        porcentage: target > 0 ? Math.min((current/target)*100,100) : 0
+const goalProgress = computed(() => {
+    if (!currentGoal.value) return null
+    const { target, current } = currentGoal.value
+    return {
+        target:target,
+        saved: current,
+        remaining: Math.max(target - current, 0),
+        porcentage: target > 0 ? Math.min((current / target) * 100, 100) : 0
     }
 })
 const goal_series = computed(() => {
-    if(!goalProgress.value) return []
+    if (!goalProgress.value) return []
     return [
         {
-            name:'Guardado',
-            data:[goalProgress.value.saved]
+            name: 'Guardado',
+            data: [goalProgress.value.saved]
         },
         {
-            name:'Restante',
-            data:[goalProgress.value.remaining]
+            name: 'Restante',
+            data: [goalProgress.value.remaining]
         }
     ]
 })
@@ -99,6 +100,9 @@ const goal_chartOptions = {
         type: 'bar',
         stacked: true,
         stackType: "100%",
+        sparkline: {
+            enabled: true
+        },
         toolbar: {
             tools: {
                 download: false
@@ -107,17 +111,23 @@ const goal_chartOptions = {
 
     },
     grid: {
-        show: false
+        show: false,
+        padding: {
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0
+        },
     },
     plotOptions: {
         bar: {
             horizontal: true,
-            barHeight: 15,
             borderRadiusApplication: 'end',
             borderRadius: 7.5
 
         }
     },
+    colors: ['#1D795C', '#E9EFEB'],
     dataLabels: {
         enabled: false
     },
@@ -125,7 +135,9 @@ const goal_chartOptions = {
     xaxis: {
         max: 100,
         labels: {
-            show: false
+            show: false,
+            minWidth: 0,
+            maxWidth: 0
         },
         axisBorder: {
             show: false
@@ -198,13 +210,12 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
 
                     <div class="info-card Goal-card ">
                         <div class="goal-graphic-conteiner">
-                            <apexchart class="goal-graphic" type="bar" :options="goal_chartOptions" :series="goal_series">
-
+                            <h2 class="goal-name">Meta:{{currentGoal.name}}</h2>
+                            <p class="goal-porcentage">{{goalProgress.porcentage.toFixed(2)}}%</p>
+                            <apexchart v-if="goal_series.length > 0" class="goal-graphic" type="bar" height="20" width="100%"
+                                :options="goal_chartOptions" :series="goal_series">
                             </apexchart>
-                            <div>
-                                <p></p>
-                                <p></p>
-                            </div>
+                            <p class="goal-info-text">R$ {{ goalProgress.saved }} de R$ {{ goalProgress.target }}</p>
                         </div>
                     </div>
 
@@ -320,7 +331,25 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
     cursor: pointer;
     transition: background-color 1s;
 }
-.goal-graphic{
-    
+
+.goal-graphic-conteiner {
+    height: min(180px,80%);
+    width: min(480px, 88%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
+.goal-info-text{
+    color: #64716A;
+    margin-top: 15px;
+}
+.goal-name{
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+.goal-porcentage{
+    margin-bottom: 15px;
+}
+
 </style>
