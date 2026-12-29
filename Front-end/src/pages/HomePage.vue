@@ -67,6 +67,18 @@ const goals_data = [{
     name: 'Aniversario',
     target: 400,
     current: 150.30
+},
+{
+    id: 4,
+    name: 'Tenis de corrida',
+    target: 400,
+    current: 450
+},
+{
+    id: 5,
+    name: 'bolo de aniversario',
+    target: -20,
+    current: 100
 }]
 const selectedGoal = ref(1)
 const currentGoal = computed(() => {
@@ -210,7 +222,12 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
 
                     <div class="info-card Goal-card ">
                         <div class="goal-graphic-conteiner">
-                            <h2 class="goal-name">Meta:{{currentGoal.name}}</h2>
+                            <div class="goal-title-conteiner"> 
+                                <h2 class="goal-standard-title">Meta:</h2>
+                            <select class="goal-selected-name" v-model="selectedGoal">
+                                <option v-for="goal in goals_data" :key="goal.id" :value="goal.id">{{goal.name}}</option>
+                            </select>
+                        </div>
                             <p class="goal-porcentage">{{goalProgress.porcentage.toFixed(2)}}%</p>
                             <apexchart v-if="goal_series.length > 0" class="goal-graphic" type="bar" height="20" width="100%"
                                 :options="goal_chartOptions" :series="goal_series">
@@ -339,14 +356,27 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
     flex-direction: column;
     justify-content: center;
 }
+.goal-title-conteiner{
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+}
+.goal-selected-name{
+    font-size: 24px;
+    font-weight: 700;
+    border: none;
+}
+
+.goal-selected-name:focus {
+    outline: none;
+}
 .goal-info-text{
     color: #64716A;
     margin-top: 15px;
 }
-.goal-name{
+.goal-standard-title{
     font-size: 24px;
     font-weight: 700;
-    margin-bottom: 20px;
 }
 .goal-porcentage{
     margin-bottom: 15px;
