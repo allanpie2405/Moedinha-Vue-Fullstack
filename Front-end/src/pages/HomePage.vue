@@ -264,11 +264,11 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
     border-radius: 20px;
 }
 
-.info-card p {
+.info-card > p {
     font-size: 18px;
 }
 
-.info-card h2 {
+.info-card > h2 {
     font-size: 30px;
     font-weight: bold;
 }
@@ -282,6 +282,10 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
 .category-spent-card,
 .Goal-card {
     grid-column: span 3;
+}
+
+.Goal-card {
+    align-self: start;
 }
 
 .category-spent-card {
@@ -350,7 +354,6 @@ const monthYear = currentDate.toLocaleDateString('pt-BR', {
 }
 
 .goal-graphic-conteiner {
-    height: min(180px,80%);
     width: min(480px, 88%);
     display: flex;
     flex-direction: column;
